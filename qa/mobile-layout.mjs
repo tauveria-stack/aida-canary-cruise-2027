@@ -56,6 +56,7 @@ try {
   const dining=await page.evaluate(()=>{
     const overview=document.getElementById('panel-overview')?.textContent||'';
     const fuerte=document.getElementById('panel-fuerteventura')?.textContent||'';
+    const lanzarote=document.getElementById('panel-lanzarote')?.textContent||'';
     const madeira=document.getElementById('panel-madeira')?.textContent||'';
     const tenerifeAfterCruise=document.getElementById('panel-tenerife8')?.textContent||'';
     const issues=[];
@@ -71,8 +72,15 @@ try {
     if(!fuerte.includes('TopCar · прокат підтверджено')||!fuerte.includes('83,43 €')||!fuerte.includes('Super Cover'))issues.push('Confirmed Fuerteventura rental missing from day page');
     if(fuerte.includes('CICAR')||fuerte.includes('Машину поки не заброньовано'))issues.push('Stale unbooked Fuerteventura rental text');
     if(!fuerte.includes('Área 5, módulo 6')||!fuerte.includes('19:00')||!fuerte.includes('19:30'))issues.push('Confirmed port pickup and return safeguards missing');
-    if(!overview.includes('Оформити дві іменні банківські картки')||!overview.includes('онлайн-реєстрацію TopCar для двох бронювань'))issues.push('Pretrip named cards or online TopCar check-in reminders missing');
+    if(!overview.includes('Оформити дві іменні банківські картки')||!overview.includes('онлайн-реєстрацію TopCar для трьох бронювань'))issues.push('Pretrip named cards or online TopCar check-in reminders missing');
     if(!tenerifeAfterCruise.includes('онлайн-реєстрацію')||!tenerifeAfterCruise.includes('іменну банківську картку'))issues.push('TopCar Tenerife prep reminder missing');
+    if(!overview.includes('Лансароте · TopCar підтверджено')||!overview.includes('08.01.2027 · 08:00–18:00')||!overview.includes('75,86 €'))issues.push('Confirmed Lanzarote TopCar booking absent from overview');
+    if(!lanzarote.includes('TopCar · автомобіль уже заброньовано')||!lanzarote.includes('75,86 €')||!lanzarote.includes('Super Cover'))issues.push('Confirmed Lanzarote rental absent from day');
+    if(!lanzarote.includes('Jardín de Cactus — сад кактусів Сесара Манріке')||!lanzarote.includes('31,50 €'))issues.push('Lanzarote cactus garden missing from itinerary and prices');
+    if(!lanzarote.includes('Timanfaya → Jameos del Agua → Jardín de Cactus'))issues.push('Lanzarote three-stop route order missing');
+    if(!lanzarote.includes('січневі дати ще не опубліковані')||!lanzarote.includes('квитки до Timanfaya ще не придбані'))issues.push('Timanfaya January calendar status missing');
+    if(lanzarote.includes('CICAR')||lanzarote.includes('авто й квитки ще не заброньовані'))issues.push('Lanzarote outdated rental status');
+    if(document.documentElement.innerHTML.includes('3739168'))issues.push('Private Lanzarote reservation reference must not be public');
     if(document.documentElement.innerHTML.includes('3731470'))issues.push('Private booking reference must not be public');
     return issues;
   });
