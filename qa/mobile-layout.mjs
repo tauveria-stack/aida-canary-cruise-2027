@@ -68,11 +68,11 @@ try {
     if(!madeira.includes('French Kiss')||!madeira.includes('20:30'))issues.push('French Kiss booking missing from 11 Jan Madeira page');
     if(!madeira.includes('Варіант А')||!madeira.includes('Варіант Б'))issues.push('Onboard/shore dinner alternatives missing from Madeira page');
     if(!madeira.includes('19:30')||!madeira.includes('21:30')||!madeira.includes('23:00'))issues.push('Madeira dinner/port safety times missing');
-    if(!overview.includes('TopCar підтверджено')||!overview.includes('83,43 €')||!overview.includes('07.01.2027 · 10:00–19:00'))issues.push('Confirmed Fuerteventura rental missing from overview');
-    if(!fuerte.includes('TopCar · прокат підтверджено')||!fuerte.includes('83,43 €')||!fuerte.includes('Super Cover'))issues.push('Confirmed Fuerteventura rental missing from day page');
-    if(fuerte.includes('CICAR')||fuerte.includes('Машину поки не заброньовано'))issues.push('Stale unbooked Fuerteventura rental text');
-    if(!fuerte.includes('Área 5, módulo 6')||!fuerte.includes('19:00')||!fuerte.includes('19:30'))issues.push('Confirmed port pickup and return safeguards missing');
-    if(!overview.includes('Оформити дві іменні банківські картки')||!overview.includes('онлайн-реєстрацію TopCar для трьох бронювань'))issues.push('Pretrip named cards or online TopCar check-in reminders missing');
+    if(!overview.includes('Фуертевентура · TopCar скасовано')||!overview.includes('83,43 €')||!overview.includes('07.01.2027 · 10:00–19:00'))issues.push('Cancelled Fuerteventura rental missing from overview');
+    if(!fuerte.includes('TopCar · прокат скасовано')||!fuerte.includes('Претензію зареєстровано')||!fuerte.includes('83,43 €')||!fuerte.includes('Super Cover'))issues.push('Cancelled Fuerteventura rental/complaint missing from day page');
+    if(fuerte.includes('TopCar · прокат підтверджено')||fuerte.includes('Авто підтверджено на 10:00')||fuerte.includes('Додатковий пошук прокату не потрібен'))issues.push('Stale confirmed Fuerteventura rental text');
+    if(!fuerte.includes('Área 5, módulo 6')||!fuerte.includes('19:00')||!fuerte.includes('19:30'))issues.push('Fuerteventura former port details and return safeguards missing');
+    if(!overview.includes('Оформити дві іменні банківські картки')||!overview.includes('онлайн-реєстрацію TopCar для чинних бронювань'))issues.push('Pretrip named cards or online TopCar check-in reminders missing');
     if(!tenerifeAfterCruise.includes('онлайн-реєстрацію')||!tenerifeAfterCruise.includes('іменну банківську картку'))issues.push('TopCar Tenerife prep reminder missing');
     if(!overview.includes('Лансароте · TopCar підтверджено')||!overview.includes('08.01.2027 · 08:00–18:00')||!overview.includes('75,86 €'))issues.push('Confirmed Lanzarote TopCar booking absent from overview');
     if(!lanzarote.includes('TopCar · автомобіль уже заброньовано')||!lanzarote.includes('75,86 €')||!lanzarote.includes('Super Cover'))issues.push('Confirmed Lanzarote rental absent from day');
